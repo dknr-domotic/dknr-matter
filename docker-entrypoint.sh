@@ -17,4 +17,5 @@ echo "> Instaling packages"
 npm install --unsafe-perm --no-update-notifier --no-fund --omit=dev
 echo "> Running node-red"
 cd /usr/src/node-red
-/usr/src/node-red/entrypoint.sh node-red
+# exec: Docker stop signal reaches Node-RED, which closes the Matter bridge and its storage lock
+exec /usr/src/node-red/entrypoint.sh node-red
